@@ -130,13 +130,41 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nightwrap{background:#14102A}
 .star{cursor:pointer}
 .star:hover circle.halo{opacity:.35}
-@media (max-width:1000px){.grid,.tut,.cov,.room{grid-template-columns:1fr}.qs,.photos{grid-template-columns:1fr}.shead h2{font-size:38px}.cov h1{font-size:52px}}
+/* master assets */
+.asset [data-part]{cursor:pointer;transition:filter .3s,opacity .3s}
+.asset [data-part].hl{filter:drop-shadow(0 0 5px #F2A93B) drop-shadow(0 0 2px #E2553D)}
+.asset.dimmed [data-part]:not(.hl):not(.keep){opacity:.32}
+.asset .mv{transition:transform .8s cubic-bezier(.5,0,.2,1);transform-box:view-box;transform-origin:0 0}
+.asset .lab text{font-family:Caveat,cursive;font-size:21px;fill:#2B2346}
+.asset .lab line{stroke:#2B2346;stroke-width:1.6;stroke-dasharray:3 3}
+.findit{display:flex;gap:12px;align-items:center;background:#2B2346;color:var(--paper);border-radius:14px;padding:9px 14px;margin:0 0 10px;font-weight:700;font-size:16.5px}
+.findit .tg{flex:none;background:var(--mari);color:var(--ink);border-radius:8px;padding:1px 9px;font-weight:800;font-size:13px}
+.findit.ok{background:#2A8C82}
+.findit .fm{margin-left:auto;font-weight:600;font-size:15px;color:#FFE3B0}
+.qcheck{margin:26px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start;max-width:980px}
+.qcheck .qlab{font-family:Caveat,cursive;font-size:28px;color:var(--tomato);line-height:1;padding-top:14px;transform:rotate(-4deg)}
+.qcheck .qs{grid-template-columns:1fr}
+.qcheck.two .qs{grid-template-columns:1fr 1fr}
+.ppair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.pspot{position:relative;display:block}
+.pspot img{width:100%;height:auto!important;object-fit:fill!important;display:block;border-radius:4px}
+.spot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--ink);background:var(--mari);font:800 13px Nunito;color:var(--ink);display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--ink)}
+.spot.on{background:var(--tomato);color:#fff}
+.stepper{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pairnote{font-family:Caveat,cursive;font-size:24px;color:var(--plum)}
+.camMini{background:#FDF0DA;border-radius:12px;border:2px dashed rgba(43,35,70,.3);margin:8px 0}
+#sheet{display:none;padding:30px 40px;max-width:1400px;margin:0 auto}
+body.sheet #sheet{display:block}
+body.sheet .scene,body.sheet .ribbon{display:none!important}
+@media (max-width:1000px){.ppair,.qcheck{grid-template-columns:1fr}.grid,.tut,.cov,.room{grid-template-columns:1fr}.qs,.photos{grid-template-columns:1fr}.shead h2{font-size:38px}.cov h1{font-size:52px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
  <defs>
   <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#4A4068"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6E6390" stroke-width="2.4"/></pattern>
+  <filter id="roughA" filterUnits="userSpaceOnUse" x="-500" y="-300" width="1800" height="1200"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
   <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
  </defs>
 </svg>
@@ -148,7 +176,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div>
    <div class="who">A Class 10 science picture book</div>
    <h1>The Human Eye <i>and the</i> Colourful World</h1>
-   <p class="sub">Shrink down and walk inside an eye. Help three patients at the optician. Split a sunbeam, build a rainbow, and pull the Sun down a beach sky. Every page is a scene you can play with.</p>
+   <p class="sub">Take a camera to pieces, then shrink down and walk inside an eye. Help three patients at the optician. Split a sunbeam, build a rainbow, and pull the Sun down a beach sky. Every page is a scene you can play with.</p>
    <button class="btn" id="startBtn" style="font-size:20px;padding:14px 30px">Open the book</button>
    <div class="toc" id="toc"></div>
   </div>
@@ -175,52 +203,86 @@ button{font:inherit;color:inherit;cursor:pointer}
  </div>
 </section>
 
-<section class="scene" id="eye" data-name="The eye">
- <div class="shead"><div class="num">1</div><div><div class="where">You shrink to the size of a dust speck and float in through the pupil...</div><h2>A walk <i>inside</i> the eye</h2></div></div>
- <p class="lead">Your eye works like a tiny camera made of living parts. Light enters at the front, gets bent into focus, and lands on a screen at the back. Tap each numbered spot to meet the part that lives there.</p>
+<section class="scene" id="camera" data-name="Camera">
+ <div class="shead"><div class="num">1</div><div><div class="where">Before the eye, a screwdriver and a camera on the table...</div><h2>Take a <i>camera</i> apart</h2></div></div>
+ <p class="lead">A camera and your eye solve the same puzzle: catch light and turn it into a sharp picture. Take the camera to pieces first. Then we will find every piece again, alive, inside your eye.</p>
  <div class="grid">
   <div class="panel stage">
-   <svg viewBox="0 0 800 520" id="eyeSvg">
-    <g filter="url(#rough)">
-     <rect x="0" y="0" width="800" height="520" rx="16" fill="#FDF0DA"/>
-     <g transform="translate(40 170)" stroke="#2B2346" stroke-width="3"><rect x="18" y="80" width="14" height="70" fill="#8A5A3B"/><circle cx="25" cy="55" r="40" fill="#5E9E4B"/></g>
-     <path d="M65 135 L310 225 L628 300" stroke="#F2A93B" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
-     <path d="M65 318 L310 296 L628 222" stroke="#F2A93B" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
-     <circle cx="440" cy="260" r="190" fill="#FFF8EC" stroke="#2B2346" stroke-width="5"/>
-     <circle cx="440" cy="260" r="178" fill="#E6F1F7" opacity=".7"/>
-     <path d="M354 111 A172 172 0 1 1 354 409" fill="none" stroke="#E2553D" stroke-width="12" stroke-linecap="round"/>
-     <path d="M624 238 L740 222 L740 298 L624 282Z" fill="#F2A93B" stroke="#2B2346" stroke-width="4"/>
-     <path d="M268 196 Q200 260 268 324" fill="#BFE3F7" stroke="#2B2346" stroke-width="4"/>
-     <path d="M285 196 L285 240 M285 280 L285 324" stroke="#2A8C82" stroke-width="12" stroke-linecap="round"/>
-     <ellipse cx="312" cy="260" rx="22" ry="54" fill="#F9D98B" stroke="#2B2346" stroke-width="4"/>
-     <path d="M312 206 L316 176 M312 314 L316 344" stroke="#2B2346" stroke-width="2"/>
-     <ellipse cx="318" cy="168" rx="20" ry="12" fill="#D77C9C" stroke="#2B2346" stroke-width="3"/>
-     <ellipse cx="318" cy="352" rx="20" ry="12" fill="#D77C9C" stroke="#2B2346" stroke-width="3"/>
-     <g transform="translate(612 228) scale(.42) rotate(180 25 75)" stroke="#2B2346" stroke-width="5"><rect x="18" y="80" width="14" height="70" fill="#8A5A3B"/><circle cx="25" cy="55" r="40" fill="#5E9E4B"/></g>
-    </g>
-    <text x="520" y="500" font-family="Caveat" font-size="26" fill="#2B2346">the picture lands upside down!</text>
-    <g id="hots"></g>
-   </svg>
+   <div class="findit" id="fi_k1"></div>
+   <svg viewBox="0 0 600 600" id="camApart" class="asset"></svg>
+  </div>
+  <div class="panel side">
+   <p class="cap">Workbench</p>
+   <h3 id="camName">A DSLR camera, cut in half</h3>
+   <p id="camText">We sliced the camera down the middle so you can see inside. Take it apart one piece at a time, or tap any part to lift it out.</p>
+   <p class="small">Parts on the tray: <span class="counter" id="camCount">0 of 9</span></p>
+   <div class="stepper"><button class="btn" id="camNext">Take the next part off</button><button class="btn ghost" id="camBack">Put it all back</button></div>
+   <div class="bubble"><b>Follow the light:</b> lens cap off, through the glass, past the aperture hole, bounce off the mirror up to the viewfinder. Press the button: the mirror flips up, the shutter opens, and the light lands on the sensor.</div>
+  </div>
+ </div>
+ <div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="k3"></div></div>
+
+ <div class="sec-title"><h3>The same camera, for real</h3><span>tap a dot on the photo</span></div>
+ <div class="panel" style="padding:20px"><div class="ppair" id="pp_cam"></div></div>
+
+ <div class="sec-title"><h3>Camera meets eye</h3><span>each part finds its living partner</span></div>
+ <div class="panel stage">
+  <div class="findit" id="fi_k2"></div>
+  <svg viewBox="0 0 1240 430" id="meetSvg" class="asset"></svg>
+  <div class="meetrow" style="display:grid;gap:26px;align-items:center;padding:8px 10px 6px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+   <div><div class="stepn" id="meetStep" style="font-family:Caveat,cursive;font-size:26px;color:var(--tomato)">The story starts</div><div class="dots" id="meetDots"></div><div class="stxt" id="meetText" style="min-height:90px;font-size:19px">Your eye was building cameras long before people did. Press the button and watch each camera part slide across to the eye part that does the same job.</div></div>
+   <div><div class="row"><button class="btn ghost" id="meetBack">Back</button><button class="btn" id="meetNext">Send the first part across</button></div>
+    <div id="breakBox" style="display:none;margin-top:12px"><p class="pairnote" style="margin:0">Where the match breaks: focusing</p><div class="chips"><button class="chip" id="brCam">Camera: focus on a near flower</button><button class="chip" id="brEye">Eye: focus on a near flower</button></div><div id="brOut"></div></div></div>
+  </div>
+ </div>
+ <div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="k4"></div></div>
+</section>
+
+<section class="scene" id="eye" data-name="The eye">
+ <div class="shead"><div class="num">2</div><div><div class="where">You shrink to the size of a dust speck and float in through the pupil...</div><h2>A walk <i>inside</i> the eye</h2></div></div>
+ <p class="lead">Here is the living camera. Light enters at the front, gets bent into focus, and lands on a screen at the back. Tap each numbered spot, or tap any part of the drawing, to meet the part that lives there.</p>
+ <div class="grid">
+  <div class="panel stage">
+   <div class="findit" id="fi_k5"></div>
+   <svg viewBox="0 0 600 400" id="eyeSvg" class="asset"></svg>
   </div>
   <div class="panel side">
    <p class="cap">Part you are standing on</p>
    <h3 id="partName">Tap a number</h3>
-   <p id="partText">Start with 1, the clear front window. Each part has one job.</p>
-   <p class="small">Parts found: <span class="counter" id="partCount">0 of 7</span></p>
+   <p id="partText">Start with 1, the eyelid at the front door. Each part has one job.</p>
+   <p class="small" id="partCam"></p>
+   <p class="small">Parts found: <span class="counter" id="partCount">0 of 10</span></p>
    <div class="bubble"><b>Fun check:</b> the image on your retina is upside down and smaller than the object. Your brain turns it the right way up, so you never notice.</div>
   </div>
  </div>
- <div class="sec-title"><h3>Why does this happen?</h3><span>a closer look</span></div>
- <div class="photos">
-  <div class="photo"><img src="img/eye.jpg" alt="Close-up of a human eye"><h4>The black hole that is not a hole</h4><p>The pupil looks black because light goes in and almost none comes back out. The coloured ring around it is the iris: a muscle that squeezes the pupil small in sunshine and lets it open wide in a dark room.</p><p class="credit">Photo: "Eye closeup greebrown", Wikimedia Commons, CC BY-SA 3.0</p></div>
-  <div class="panel side" style="transform:rotate(1deg)"><p class="cap">Try it on yourself</p><h3>Watch your own pupil move</h3><p>Stand in front of a mirror in a dim room. Switch on a bright light and look closely: the pupil shrinks in about a second. Step back into dim light and watch it grow back.</p><p>Walk from bright sunlight into a dark cinema and you cannot see for a while: the pupil takes time to open up and let enough light in.</p></div>
+ <div class="qcheck two"><div class="qlab">Quick check</div><div class="qs" data-qs="e1,e2"></div></div>
+
+ <div class="sec-title"><h3>Bright beach, dark cinema</h3><span>the iris and the aperture do the same trick</span></div>
+ <div class="grid">
+  <div class="panel stage" id="lightStage" style="transition:background .6s">
+   <div class="findit" id="fi_k6"></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center">
+    <div><div class="vlab">your eye</div><svg viewBox="120 40 400 320" id="eyeLight" class="asset"></svg></div>
+    <div><div class="vlab">the camera</div><svg viewBox="0 40 520 320" id="camLight" class="asset"></svg></div>
+   </div>
+  </div>
+  <div class="panel side">
+   <p class="cap">Where are you?</p>
+   <div class="chips" id="lightChips"><button class="chip" data-v="bright">Sunny beach</button><button class="chip on" data-v="mid">Classroom</button><button class="chip" data-v="dim">Dark cinema</button></div>
+   <h3 id="lightTitle">Classroom light</h3><p id="lightText">The pupil is medium-sized, and so is the camera's aperture hole.</p>
+  </div>
  </div>
+ <div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="e4"></div></div>
+
+ <div class="sec-title"><h3>Photo and drawing</h3><span>a real eye, part by part</span></div>
+ <div class="panel" style="padding:20px"><div class="ppair" id="pp_eye"></div></div>
+ <div class="panel side mt" style="transform:rotate(-.6deg)"><p class="cap">Try it on yourself</p><h3>Watch your own pupil move</h3><p>Stand in front of a mirror in a dim room. Switch on a bright light and look closely: the pupil shrinks in about a second. Walk from bright sunlight into a dark cinema and you cannot see for a while: the pupil takes time to open up and let enough light in.</p></div>
  <div class="sec-title"><h3>Board-pattern set</h3><span>NCERT and CBSE style</span></div>
- <div class="qs" data-qs="e1,e2,e3,e4"></div>
+ <div class="qs" data-qs="e3"></div>
 </section>
 
 <section class="scene" id="focus" data-name="Near and far">
- <div class="shead"><div class="num">2</div><div><div class="where">You climb onto the eye lens. It feels like a soft jelly sweet...</div><h2>The lens that <i>changes shape</i></h2></div></div>
+ <div class="shead"><div class="num">3</div><div><div class="where">You climb onto the eye lens. It feels like a soft jelly sweet...</div><h2>The lens that <i>changes shape</i></h2></div></div>
  <p class="lead">A camera moves its lens to focus. Your eye cannot, so it does something cleverer: the ciliary muscles squeeze or relax the lens, making it fatter or thinner. This ability of the eye lens to adjust its focal length is called <b>accommodation</b>.</p>
  <div class="panel side" style="margin-bottom:28px">
   <p class="cap">Predict first</p>
@@ -230,37 +292,27 @@ button{font:inherit;color:inherit;cursor:pointer}
  </div>
  <div class="grid">
   <div class="panel stage">
-   <svg viewBox="0 0 800 400" id="focSvg">
-    <rect width="800" height="400" rx="16" fill="#FDF0DA"/>
-    <g filter="url(#rough)">
-     <g id="mount"><path d="M10 300 L70 160 L110 230 L150 120 L210 300Z" fill="#7B4B94" stroke="#2B2346" stroke-width="3"/><path d="M135 155 L150 120 L166 158 Q150 150 135 155Z" fill="#fff"/></g>
-     <g id="book" style="display:none"><rect x="-26" y="-46" width="52" height="70" rx="4" fill="#E2553D" stroke="#2B2346" stroke-width="3"/><path d="M-18 -30 h36 M-18 -18 h36 M-18 -6 h28" stroke="#fff" stroke-width="3"/></g>
-     <circle cx="520" cy="200" r="150" fill="#FFF8EC" stroke="#2B2346" stroke-width="5"/>
-     <path d="M590 68 A150 150 0 0 1 590 332" fill="none" stroke="#E2553D" stroke-width="10" stroke-linecap="round"/>
-     <ellipse id="lensF" cx="410" cy="200" rx="14" ry="44" fill="#F9D98B" stroke="#2B2346" stroke-width="4"/>
-     <ellipse cx="414" cy="128" rx="18" ry="10" fill="#D77C9C" stroke="#2B2346" stroke-width="3"/>
-     <ellipse cx="414" cy="272" rx="18" ry="10" fill="#D77C9C" stroke="#2B2346" stroke-width="3"/>
-    </g>
-    <g id="raysF" fill="none" stroke="#F2A93B" stroke-width="3.5"></g>
-    <circle id="focusDot" r="8" fill="#5E9E4B" stroke="#2B2346" stroke-width="3" cx="655" cy="200"/>
-    <text x="610" y="380" font-family="Caveat" font-size="26" fill="#2B2346">retina</text>
-    <text id="cmLab" x="330" y="100" font-family="Caveat" font-size="24" fill="#2B2346">ciliary muscles: relaxed</text>
-   </svg>
+   <div class="findit" id="fi_k7"></div>
+   <svg viewBox="-300 0 900 400" id="focSvg" class="asset"></svg>
   </div>
   <div class="panel side">
    <p class="cap">Where are you looking?</p>
    <div class="chips" id="lookChips"><button class="chip on" data-d="far">Far mountain</button><button class="chip" data-d="50">Book at 50 cm</button><button class="chip" data-d="25">Book at 25 cm</button><button class="chip" data-d="10">Book at 10 cm</button></div>
    <h3 id="focTitle">Far away</h3>
    <p id="focText"></p>
-   <div class="bubble"><b>Two words to keep:</b><br><span class="tag">Near point</span> closest point you see clearly: <b>25 cm</b> for a young healthy eye (the least distance of distinct vision).<br><span class="tag">Far point</span> farthest point you see clearly: <b>infinity</b> for a normal eye.</div>
+   <p class="cap" style="margin-top:6px">Meanwhile, the camera</p>
+   <svg viewBox="0 60 560 290" id="camFocus" class="asset camMini"></svg>
+   <p class="small" id="camFocText"></p>
   </div>
  </div>
+ <div class="qcheck two"><div class="qlab">Quick check</div><div class="qs" data-qs="f1,f2"></div></div>
+ <div class="panel side mt"><div class="bubble" style="margin-top:0"><b>Two words to keep:</b><br><span class="tag">Near point</span> closest point you see clearly: <b>25 cm</b> for a young healthy eye (the least distance of distinct vision).<br><span class="tag">Far point</span> farthest point you see clearly: <b>infinity</b> for a normal eye.</div></div>
  <div class="sec-title"><h3>Board-pattern set</h3><span>NCERT and CBSE style</span></div>
- <div class="qs" data-qs="f1,f2,f3,f4"></div>
+ <div class="qs" data-qs="f3,f4"></div>
 </section>
 
-<section class="scene" id="optician" data-name="The optician">
- <div class="shead"><div class="num">3</div><div><div class="where">Ding! The door of Dr. Sen's eye clinic opens. Three patients are waiting...</div><h2>At the <i>optician</i></h2></div></div>
+<section class="scene" id="optician" data-name="Optician">
+ <div class="shead"><div class="num">4</div><div><div class="where">Ding! The door of Dr. Sen's eye clinic opens. Three patients are waiting...</div><h2>At the <i>optician</i></h2></div></div>
  <p class="lead">Sometimes the eye cannot focus well. Pick a patient, read the problem, then pick a lens from the tray. Choose right and the blurry chart snaps sharp.</p>
  <div class="grid">
   <div class="panel stage" style="padding:22px">
@@ -279,30 +331,35 @@ button{font:inherit;color:inherit;cursor:pointer}
    <p class="small" style="margin-top:14px">Patients helped: <span class="counter" id="patCount">0 of 3</span></p>
   </div>
  </div>
+<div class="grid mt">
+  <div class="panel stage"><div class="findit" id="fi_k8"></div><svg viewBox="-300 0 900 400" id="optEye" class="asset"></svg></div>
+  <div class="panel side"><p class="cap">Inside the patient's eye</p><h3 id="optEyeT">Pick a patient first</h3><p id="optEyeX">This is the same eye you walked through. Pick a patient above and watch where the light meets. Then pick a lens and see it slot in front of the eye.</p></div>
+ </div>
+<div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="d4"></div></div>
  <div class="sec-title"><h3>How it works: fixing short-sight</h3><span>one piece at a time</span></div>
  <div class="panel tut" data-tut="myopia">
-  <svg viewBox="0 0 800 300">
-   <g data-s="0" data-until="0"><ellipse cx="520" cy="150" rx="110" ry="110" fill="#FFF8EC" stroke="#2B2346" stroke-width="4"/><path d="M40 110 L430 110 L628 150 M40 150 L628 150 M40 190 L430 190 L628 150" stroke="#F2A93B" stroke-width="3.5" fill="none"/><circle cx="628" cy="150" r="7" fill="#5E9E4B" stroke="#2B2346" stroke-width="2"/><text x="540" y="40" font-family="Caveat" font-size="26">healthy eye: sharp</text></g>
-   <g data-s="1"><ellipse cx="545" cy="150" rx="135" ry="110" fill="#FFF8EC" stroke="#2B2346" stroke-width="4"/><text x="560" y="290" font-family="Caveat" font-size="24">eyeball a bit too long</text></g>
-   <g data-s="1" data-until="1"><path d="M40 110 L430 110 L678 168 M40 150 L678 150 M40 190 L430 190 L678 132" stroke="#F2A93B" stroke-width="3.5" fill="none"/><circle cx="600" cy="150" r="7" fill="#E2553D" stroke="#2B2346" stroke-width="2"/><text x="540" y="40" font-family="Caveat" font-size="26">meet too early: blurry</text></g>
-   <g data-s="0"><ellipse cx="430" cy="150" rx="12" ry="46" fill="#F9D98B" stroke="#2B2346" stroke-width="3"/></g>
-   <g data-s="2"><path d="M318 92 Q330 150 318 208 L342 208 Q330 150 342 92Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="3"/><text x="270" y="250" font-family="Caveat" font-size="24">concave lens</text><path d="M40 110 L330 110 L430 100 M40 190 L330 190 L430 200 M40 150 L330 150" stroke="#F2A93B" stroke-width="3.5" fill="none"/></g>
-   <g data-s="2" data-until="2"><text x="455" y="40" font-family="Caveat" font-size="26">rays spread out a little</text></g>
-   <g data-s="3"><path d="M330 150 L678 150 M430 100 L678 150 M430 200 L678 150" stroke="#F2A93B" stroke-width="3.5" fill="none"/><circle cx="678" cy="150" r="8" fill="#5E9E4B" stroke="#2B2346" stroke-width="2"/></g>
-   <g data-s="3" data-until="3"><text x="480" y="40" font-family="Caveat" font-size="26">now they meet on the retina</text></g>
-   <g data-s="4"><text x="480" y="40" font-family="Caveat" font-size="30" fill="#2A8C82">sharp again!  P = 1/f</text></g>
+  <svg viewBox="-300 20 900 360" id="tutEye" class="asset">
+   <g class="eyeHere"></g>
+   <g data-s="0" data-until="0" fill="none" stroke="#F2A93B" stroke-width="3.5"><path d="M-290 160 L240 160 L466 200 M-290 200 L466 200 M-290 240 L240 240 L466 200"/><circle cx="466" cy="200" r="8" fill="#5E9E4B" stroke="#2B2346" stroke-width="2.5"/><text x="-280" y="60" font-family="Caveat" font-size="30" fill="#2B2346" stroke="none">healthy eye: rays meet on the retina</text></g>
+   <g data-s="1" data-until="1" fill="none" stroke="#F2A93B" stroke-width="3.5"><path d="M-290 160 L240 160 L477 212.7 M-290 200 L477 200 M-290 240 L240 240 L477 187.3"/><circle cx="420" cy="200" r="8" fill="#E2553D" stroke="#2B2346" stroke-width="2.5"/><text x="-280" y="60" font-family="Caveat" font-size="30" fill="#2B2346" stroke="none">eyeball a bit long: rays meet too early</text></g>
+   <g data-s="2"><path d="M42 140 Q58 200 42 260 L74 260 Q58 200 74 140Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="3"/><text x="0" y="300" font-family="Caveat" font-size="26" fill="#2B2346">concave lens</text><path d="M-290 160 L58 160 L240 150 M-290 240 L58 240 L240 250 M-290 200 L240 200" fill="none" stroke="#F2A93B" stroke-width="3.5"/></g>
+   <g data-s="2" data-until="2"><text x="-280" y="60" font-family="Caveat" font-size="30" fill="#2B2346">the lens spreads the rays a little</text></g>
+   <g data-s="3" fill="none" stroke="#F2A93B" stroke-width="3.5"><path d="M240 200 L476 200 M240 150 L476 200 M240 250 L476 200"/><circle cx="476" cy="200" r="8" fill="#5E9E4B" stroke="#2B2346" stroke-width="2.5"/></g>
+   <g data-s="3" data-until="3"><text x="-280" y="60" font-family="Caveat" font-size="30" fill="#2B2346">now they meet on the retina</text></g>
+   <g data-s="4"><text x="-280" y="60" font-family="Caveat" font-size="34" fill="#2A8C82">sharp again!  P = 1/f</text></g>
   </svg>
   <div><div class="stepn"></div><div class="dots"></div><div class="stxt"></div>
    <div class="row"><button class="btn ghost tb">Back</button><button class="btn tn">Next step</button></div><div class="tryit"></div></div>
  </div>
+<div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="d5"></div></div>
  <div class="sec-title"><h3>Lens power in one line</h3><span>the only formula on this page</span></div>
  <div class="panel side"><p style="font-size:20px;margin:0">Power of a lens <b>P = 1/f</b>, with f in metres. The unit is the <b>dioptre (D)</b>. Convex lenses have positive power, concave lenses negative. For a short-sighted eye, the concave lens has focal length equal to the far point, with a minus sign. Far point 2 m: f = −2 m, so P = −0.5 D.</p></div>
  <div class="sec-title"><h3>Board-pattern set</h3><span>NCERT and CBSE style</span></div>
- <div class="qs" data-qs="d1,d2,d3,d4,d5,d6"></div>
+ <div class="qs" data-qs="d1,d2,d3,d6"></div>
 </section>
 
 <section class="scene" id="prism" data-name="The prism">
- <div class="shead"><div class="num">4</div><div><div class="where">A sunbeam squeezes through a hole in the curtain of a dark room...</div><h2>Splitting <i>white light</i></h2></div></div>
+ <div class="shead"><div class="num">5</div><div><div class="where">A sunbeam squeezes through a hole in the curtain of a dark room...</div><h2>Splitting <i>white light</i></h2></div></div>
  <p class="lead">White sunlight looks plain, but it is a crowd of colours walking together. A glass prism makes them walk apart. Drag the glass prism into the white beam.</p>
  <div class="grid">
   <div class="panel stage" style="background:#231C3D">
@@ -325,17 +382,18 @@ button{font:inherit;color:inherit;cursor:pointer}
    <div class="bubble">The band of colours is the <b>spectrum</b>. Remember the order with <b>VIBGYOR</b>: violet, indigo, blue, green, yellow, orange, red. Red bends least, violet bends most. Splitting white light into colours is <b>dispersion</b>.</div>
   </div>
  </div>
+<div class="qcheck two"><div class="qlab">Quick check</div><div class="qs" data-qs="p1,p3"></div></div>
  <div class="sec-title"><h3>Why does this happen?</h3><span>a closer look</span></div>
  <div class="photos">
   <div class="photo"><img src="img/prism.jpg" alt="A glass prism splitting white light"><h4>Same glass, different bends</h4><p>Inside glass each colour travels at a slightly different speed, so each bends by a slightly different amount at the surfaces. The colours leave at different angles and spread into a band. Isaac Newton was the first to get the spectrum of sunlight with a glass prism.</p><p class="credit">Photo: "Dispersion prism", Wikimedia Commons, CC SA 1.0</p></div>
   <div class="panel side" style="transform:rotate(1deg)"><p class="cap">Predict, then press the second-prism button</p><h3>Can the colours be joined back?</h3><p>Newton put a second identical prism upside down after the first. The colours went in, bent back the other way, and came out as one white beam. So sunlight is made of these colours, and the prism only separates them.</p><p>The light leaving a prism is bent towards its base. The angle between the incoming and outgoing ray is the <b>angle of deviation</b>.</p></div>
  </div>
  <div class="sec-title"><h3>Board-pattern set</h3><span>NCERT and CBSE style</span></div>
- <div class="qs" data-qs="p1,p2,p3,p4,p5"></div>
+ <div class="qs" data-qs="p2,p4,p5"></div>
 </section>
 
 <section class="scene" id="rainbow" data-name="Rainbow">
- <div class="shead"><div class="num">5</div><div><div class="where">The rain stops. The Sun peeps out. You step outside...</div><h2>Build a <i>rainbow</i></h2></div></div>
+ <div class="shead"><div class="num">6</div><div><div class="where">The rain stops. The Sun peeps out. You step outside...</div><h2>Build a <i>rainbow</i></h2></div></div>
  <p class="lead">A rainbow is a giant spectrum painted by millions of raindrops, each acting like a tiny prism. But it only shows up if you stand the right way. Set the Sun, then turn the girl until the rainbow appears.</p>
  <div class="grid">
   <div class="panel stage">
@@ -366,6 +424,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <h3 id="rbTitle"></h3><p id="rbText"></p>
   </div>
  </div>
+<div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="r1"></div></div>
  <div class="sec-title"><h3>How it works: one raindrop</h3><span>follow the sunbeam</span></div>
  <div class="panel tut" data-tut="drop">
   <svg viewBox="0 0 800 340">
@@ -387,11 +446,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="panel side" style="transform:rotate(1deg)"><p class="cap">Make one at home</p><h3>A garden-hose rainbow</h3><p>On a sunny morning or evening, stand with your back to the Sun and spray a fine mist in front of you. A small rainbow appears in the mist. You also see them near waterfalls and fountains. Same rule every time: Sun behind you, water drops in front.</p></div>
  </div>
  <div class="sec-title"><h3>Board-pattern set</h3><span>NCERT and CBSE style</span></div>
- <div class="qs" data-qs="r1,r2,r3,r4"></div>
+ <div class="qs" data-qs="r2,r3,r4"></div>
 </section>
 
 <section class="scene" id="stars" data-name="Stars">
- <div class="shead"><div class="num">6</div><div><div class="where">Night on the rooftop. You lie back on a mat and look up...</div><h2>Why do stars <i>twinkle?</i></h2></div></div>
+ <div class="shead"><div class="num">7</div><div><div class="where">Night on the rooftop. You lie back on a mat and look up...</div><h2>Why do stars <i>twinkle?</i></h2></div></div>
  <p class="lead">The air above us never stays still. Warm and cool layers keep shifting, and each bends light a little differently. This bending of light by the air is <b>atmospheric refraction</b>. Tap a star, then tap the planet, and compare.</p>
  <div class="grid">
   <div class="panel stage nightwrap">
@@ -412,6 +471,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <p id="stText">Tap any bright star in the night sky.</p>
   </div>
  </div>
+<div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="a1"></div></div>
  <div class="panel side mt">
   <div class="grid" style="grid-template-columns:1fr 1fr;align-items:center">
    <div><p class="cap">Predict first</p><h3>At sunrise, can you see the Sun before it has crossed the horizon?</h3>
@@ -430,12 +490,13 @@ button{font:inherit;color:inherit;cursor:pointer}
    </svg>
   </div>
  </div>
+ <div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="a3"></div></div>
  <div class="sec-title"><h3>Board-pattern set</h3><span>NCERT and CBSE style</span></div>
- <div class="qs" data-qs="a1,a2,a3,a4"></div>
+ <div class="qs" data-qs="a2,a4"></div>
 </section>
 
-<section class="scene" id="sky" data-name="Sunset sky">
- <div class="shead"><div class="num">7</div><div><div class="where">Evening on the beach. Grab the Sun and pull it down to the sea...</div><h2>Blue skies and <i>red sunsets</i></h2></div></div>
+<section class="scene" id="sky" data-name="Sunset">
+ <div class="shead"><div class="num">8</div><div><div class="where">Evening on the beach. Grab the Sun and pull it down to the sea...</div><h2>Blue skies and <i>red sunsets</i></h2></div></div>
  <p class="lead">Tiny particles in the air bounce light off in all directions. This is <b>scattering</b>. The smallest particles scatter blue much more than red. Drag the Sun up and down (or tap the sky) and watch what the air does to its light.</p>
  <div class="grid">
   <div class="panel stage" style="padding:0">
@@ -470,6 +531,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <div class="chips"><button class="chip" id="spaceBtn">Show the sky from space</button></div>
   </div>
  </div>
+<div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="s1"></div></div>
  <div class="panel side mt">
   <div class="grid" style="grid-template-columns:1fr 1fr;align-items:center">
    <div><p class="cap">Predict first</p><h3>A foggy highway at night. Which lamp can a driver see from farthest away?</h3>
@@ -487,6 +549,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    </svg>
   </div>
  </div>
+<div class="qcheck"><div class="qlab">Quick check</div><div class="qs" data-qs="s2"></div></div>
  <div class="sec-title"><h3>Why does this happen?</h3><span>three pictures, three answers</span></div>
  <div class="photos">
   <div class="photo"><img src="img/sunset.jpg" alt="Red sunset over the sea"><h4>Red Sun at sunset</h4><p>Near the horizon, sunlight crosses a much thicker slice of air. Most of the blue is scattered away on the long trip, so what reaches you is mostly red and orange, the colours that scatter least.</p><p class="credit">Photo: "Sunset 2007-1", Wikimedia Commons, CC BY-SA 3.0</p></div>
@@ -495,11 +558,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="panel side" style="transform:rotate(1deg)"><p class="cap">What if there were no air?</p><h3>A black sky at noon</h3><p>Astronauts above the atmosphere see a black sky even with the Sun shining. With no air to scatter sunlight, no light comes from the empty sky around the Sun. Try the "sky from space" button above.</p></div>
  </div>
  <div class="sec-title"><h3>Board-pattern set</h3><span>NCERT and CBSE style</span></div>
- <div class="qs" data-qs="s1,s2,s3,s4,s5,s6"></div>
+ <div class="qs" data-qs="s3,s4,s5,s6"></div>
 </section>
 
 <section class="scene" id="end" data-name="The end">
- <div class="shead"><div class="num" style="background:var(--teal)">8</div><div><div class="where">You grow back to normal size, blinking in the sunlight...</div><h2>The whole story <i>on one page</i></h2></div></div>
+ <div class="shead"><div class="num" style="background:var(--teal)">9</div><div><div class="where">You grow back to normal size, blinking in the sunlight...</div><h2>The whole story <i>on one page</i></h2></div></div>
  <div class="grid">
   <div class="panel side"><p class="cap">The chapter in eight sentences</p>
    <ol style="font-size:19px;padding-left:22px;margin:6px 0">
@@ -517,16 +580,144 @@ button{font:inherit;color:inherit;cursor:pointer}
  </div>
 </section>
 
+<div id="sheet"><h2 style="font-size:44px;margin-bottom:6px">Master assets</h2><p class="lead">One camera, one eye, drawn once and reused in every scene. Each part is its own named layer.</p>
+ <div class="grid" style="grid-template-columns:1fr 1fr"><div class="panel stage"><p class="cap">A. DSLR camera, cut in half</p><svg viewBox="-80 -30 700 470" id="sheetCam"></svg></div><div class="panel stage"><p class="cap">B. Human eye, cut in half</p><svg viewBox="-80 -30 720 470" id="sheetEye"></svg></div></div></div>
 <script>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const KEY='c10-human-eye-book-v1';
+const KEY='c10-human-eye-book-v2';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 S.done=S.done||{};S.q=S.q||{};S.seen=S.seen||{};S.parts=S.parts||{};S.pat=S.pat||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const DEMO=/demo/.test(location.search);
+
+/* ===== master assets: one camera, one eye, reused everywhere ===== */
+const CAM_SVG=`<g filter="url(#roughA)" stroke="#2B2346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <g data-part="body">
+  <path d="M214 96 L250 96 L272 36 L352 36 L374 96 L404 96 Q420 96 420 112 L420 306 Q420 322 404 322 L230 322 Q214 322 214 306Z" fill="url(#hatch)"/>
+  <rect x="232" y="86" width="22" height="10" rx="3" fill="#5A4F73"/><path d="M236 86 v10 M242 86 v10 M248 86 v10" stroke-width="1.5"/>
+  <rect x="384" y="84" width="26" height="12" rx="4" fill="#E2553D"/>
+  <rect x="296" y="26" width="32" height="10" rx="3" fill="#5A4F73"/>
+  <rect x="226" y="104" width="182" height="206" rx="8" fill="#F6EBDA"/>
+  <path d="M232 296 h170" stroke="#D9C9AE" stroke-width="2"/>
+  <circle cx="232" cy="314" r="2.5" fill="#C9C2D6" stroke="none"/><circle cx="402" cy="314" r="2.5" fill="#C9C2D6" stroke="none"/>
+  <rect x="206" y="120" width="14" height="160" rx="3" fill="#C9C2D6"/>
+ </g>
+ <g class="lensunit mv">
+  <rect x="44" y="138" width="164" height="124" fill="#F6EBDA" stroke="none"/>
+  <rect x="44" y="116" width="164" height="22" fill="url(#hatch)"/>
+  <rect x="44" y="262" width="164" height="22" fill="url(#hatch)"/>
+  <rect x="34" y="108" width="14" height="184" rx="4" fill="#2B2346"/>
+  <path d="M150 120 h54 M150 280 h54" stroke="#6E6390" stroke-width="2"/>
+  <g data-part="optics" class="mv">
+   <path d="M60 142 Q42 200 60 258 L74 258 Q90 200 74 142Z" fill="#BFE3F7" fill-opacity=".95"/>
+   <path d="M104 148 Q116 200 104 252 L126 252 Q114 200 126 148Z" fill="#BFE3F7" fill-opacity=".95"/>
+   <path d="M178 150 Q164 200 178 250 L190 250 Q204 200 190 150Z" fill="#BFE3F7" fill-opacity=".95"/>
+   <path d="M62 160 Q55 190 60 214 M182 164 Q176 186 179 206" stroke="#fff" stroke-width="3" fill="none"/>
+  </g>
+  <g data-part="aperture" class="mv">
+   <rect class="blT" x="146" y="138" width="12" height="37" fill="#7B4B94"/>
+   <rect class="blB" x="146" y="225" width="12" height="37" fill="#7B4B94"/>
+   <path d="M146 150 l12 -6 M146 160 l12 -6 M146 250 l12 6 M146 240 l12 6" stroke="#B48AC9" stroke-width="2"/>
+  </g>
+  <g data-part="focus" class="mv">
+   <rect x="88" y="106" width="46" height="32" rx="5" fill="#F2A93B"/>
+   <rect x="88" y="262" width="46" height="32" rx="5" fill="#F2A93B"/>
+   <path d="M96 110 v24 M104 110 v24 M112 110 v24 M120 110 v24 M128 110 v24 M96 266 v24 M104 266 v24 M112 266 v24 M120 266 v24 M128 266 v24" stroke-width="2"/>
+  </g>
+ </g>
+ <g data-part="cap" class="mv"><rect x="8" y="104" width="18" height="192" rx="8" fill="#2B2346"/><rect x="12" y="186" width="10" height="28" rx="3" fill="#5A4F73" stroke-width="2"/></g>
+ <g data-part="prism" class="mv">
+  <path d="M262 104 L286 48 L338 48 L362 104Z" fill="#BFE3F7" fill-opacity=".9"/>
+  <path d="M286 48 L314 104 L338 48" fill="none" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="246" y="104" width="132" height="9" fill="#E6F1F7"/>
+  <rect x="356" y="56" width="78" height="26" rx="5" fill="#2B2346"/>
+  <path d="M424 58 Q434 69 424 80Z" fill="#BFE3F7" stroke-width="2"/>
+ </g>
+ <g data-part="mirror" class="mv"><path d="M248 268 L328 188 L337 197 L257 277Z" fill="#CFE0EE"/><path d="M256 262 L326 192" stroke="#fff" stroke-width="2"/><circle cx="332" cy="192" r="4" fill="#2B2346"/></g>
+ <g data-part="shutter" class="mv"><rect x="376" y="140" width="9" height="24" fill="#7B4B94"/><rect x="376" y="164" width="9" height="24" fill="#9C6FB4"/><rect x="376" y="188" width="9" height="24" fill="#7B4B94"/><rect x="376" y="212" width="9" height="24" fill="#9C6FB4"/><rect x="376" y="236" width="9" height="24" fill="#7B4B94"/></g>
+ <g data-part="sensor" class="mv"><rect x="400" y="136" width="9" height="128" fill="#5E9E4B"/><rect x="389" y="146" width="11" height="108" fill="#2A8C82"/><path d="M389 164 h11 M389 182 h11 M389 200 h11 M389 218 h11 M389 236 h11" stroke="#7FD0C5" stroke-width="1.5"/></g>
+ <g data-part="cable" class="mv">
+  <path d="M409 236 C452 240 440 322 474 334" fill="none" stroke="#2B2346" stroke-width="11"/>
+  <path d="M409 236 C452 240 440 322 474 334" fill="none" stroke="#F2A93B" stroke-width="5"/>
+  <rect x="470" y="318" width="78" height="52" rx="8" fill="#5E9E4B"/>
+  <rect x="484" y="330" width="28" height="28" rx="3" fill="#2B2346"/>
+  <path d="M480 336 h4 M480 344 h4 M480 352 h4 M512 336 h4 M512 344 h4 M512 352 h4" stroke-width="2"/>
+  <rect x="522" y="298" width="24" height="32" rx="3" fill="#E2553D"/><path d="M527 304 v8 M533 304 v8 M539 304 v8" stroke="#fff" stroke-width="2"/>
+ </g>
+</g>
+<g class="rays" style="display:none" fill="none" stroke="#F2A93B" stroke-width="3" stroke-dasharray="7 6"><path d="M-40 200 L318 200 L318 70 L440 70"/></g>`;
+
+const EYE_SVG=`<g filter="url(#roughA)" stroke="#2B2346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M286 60 Q382 22 478 54 L470 72 Q384 44 296 76Z" fill="#E9B1A6"/>
+ <path d="M286 340 Q382 378 478 346 L470 328 Q384 356 296 324Z" fill="#E9B1A6"/>
+ <g data-part="nerve"><path d="M466 176 Q520 168 590 160 L590 240 Q520 232 466 224Z" fill="#F2A93B"/><path d="M488 190 Q540 184 586 178 M488 200 L586 200 M488 210 Q540 216 586 222" stroke-width="1.6" fill="none" opacity=".55"/></g>
+ <path d="M200 125 A150 150 0 1 1 200 275 Z" fill="#FFF8EC" stroke-width="4.5"/>
+ <path d="M200 125 L262 82 Q246 200 262 318 L200 275Z" fill="#EEF6FA" stroke="none"/>
+ <path d="M259 77 A142 142 0 1 1 259 323" fill="none" stroke="#9E3B2E" stroke-width="3"/>
+ <g data-part="vitreous"><path d="M262 82 A136 136 0 1 1 262 318 Q246 200 262 82Z" fill="#E1EFF7"/><path d="M300 120 q30 -10 50 4 M320 280 q34 8 56 -6" stroke="#BFD9E8" stroke-width="2" fill="none"/></g>
+ <g data-part="retina"><path d="M262 82 A136 136 0 1 1 262 318" fill="none" stroke="#E2553D" stroke-width="9"/><circle cx="464" cy="200" r="5" fill="#F7D046" stroke-width="2"/></g>
+ <g data-part="aqueous"><path d="M202 128 Q138 200 202 272 L226 264 Q218 200 226 136Z" fill="#CFEAF8"/><circle cx="194" cy="168" r="2.5" fill="#fff" stroke="none"/><circle cx="188" cy="226" r="2" fill="#fff" stroke="none"/></g>
+ <g data-part="ciliary"><path d="M238 136 L244 150 M238 264 L244 250" stroke-width="2"/><ellipse cx="232" cy="114" rx="11" ry="22" fill="#D77C9C"/><ellipse cx="232" cy="286" rx="11" ry="22" fill="#D77C9C"/></g>
+ <g data-part="lens"><ellipse class="lensE" cx="246" cy="200" rx="20" ry="52" fill="#F9D98B"/><path d="M238 170 Q234 192 238 210" stroke="#fff" stroke-width="3" fill="none"/></g>
+ <g data-part="pupil"><rect class="pupR" x="206" y="180" width="22" height="40" fill="#2B2346" fill-opacity=".07" stroke-width="1.5" stroke-dasharray="3 3"/></g>
+ <g data-part="iris"><rect class="irT" x="212" y="128" width="10" height="52" rx="3" fill="#8A5A3B"/><rect class="irB" x="212" y="220" width="10" height="52" rx="3" fill="#8A5A3B"/></g>
+ <g data-part="cornea"><path d="M200 125 Q120 200 200 275 L204 266 Q136 200 204 134Z" fill="#BFE3F7"/></g>
+ <g data-part="eyelid">
+  <path d="M240 54 Q152 60 140 142 Q148 152 164 146 Q180 104 232 86Z" fill="#E0A97E"/>
+  <path d="M240 346 Q152 340 140 258 Q148 248 164 254 Q180 296 232 314Z" fill="#E0A97E"/>
+  <path d="M142 144 l-16 4 M146 148 l-13 11 M153 150 l-6 15 M142 256 l-16 -4 M146 252 l-13 -11" stroke-width="2.2" fill="none"/>
+ </g>
+</g>`;
+const CAMP={cap:['Lens cap','A cover that keeps dust and light off the glass when the camera is not in use.'],
+ focus:['Focusing ring','Turn it and the glass inside slides forward or back until the picture is sharp.'],
+ optics:['Lens (glass pieces)','Curved pieces of glass that bend light so it meets in a sharp picture.'],
+ aperture:['Aperture blades','Thin blades that make a hole: small in bright light, wide in dim light.'],
+ mirror:['Mirror','A tilted mirror that sends light up to the viewfinder. It flips out of the way when you take the photo.'],
+ prism:['Pentaprism and viewfinder','A glass block that bounces the light out of the eyepiece at the back, the right way up.'],
+ shutter:['Shutter','A tiny curtain that opens for a split second when you press the button.'],
+ sensor:['Image sensor','A chip covered in millions of light-catching dots. The picture forms here.'],
+ cable:['Cable, processor and memory card','Carries the picture as electrical signals to the chip that stores it on the card.'],
+ body:['Camera body','The dark box that holds every part and keeps stray light out.']};
+const EYEP={eyelid:['Eyelid','A flap of skin that shuts to protect the eye and spreads tears when you blink.','lens cap and shutter'],
+ cornea:['Cornea','The clear, curved front window of the eye. Most of the bending of light happens here, as light first enters.','front glass of the lens'],
+ aqueous:['Aqueous humour','A clear, watery liquid between the cornea and the lens. It keeps the front of the eye in shape.','(no camera partner)'],
+ iris:['Iris','The coloured ring (brown, black, blue, green) behind the cornea. It is a muscle that controls the size of the pupil.','aperture blades'],
+ pupil:['Pupil','The dark opening in the middle of the iris. It lets light in: smaller in bright light, bigger in the dark.','the hole between the aperture blades'],
+ lens:['Eye lens','A clear, soft, jelly-like lens. It fine-tunes the focus so the image lands sharp on the retina.','lens glass'],
+ ciliary:['Ciliary muscles','Muscles holding the lens. By tightening or relaxing they make it thicker or thinner, changing its focal length.','focusing ring'],
+ vitreous:['Vitreous humour','A clear jelly that fills the big space behind the lens and keeps the eyeball round.','the dark space inside the body'],
+ retina:['Retina','The screen at the back of the eye, packed with light-sensitive cells that turn light into electrical signals.','image sensor'],
+ nerve:['Optic nerve','A cable of nerves carrying the signals from the retina to the brain, where you finally see the picture.','cable to the processor']};
+const pname=(kind,p)=>((kind==='cam'?CAMP:EYEP)[p]||[p])[0];
+function mountAsset(svg,kind,into){const g=el('g',{class:'A'},into||svg);g.innerHTML=kind==='cam'?CAM_SVG:EYE_SVG;svg.classList.add('asset');
+  const api={svg,g,kind,taps:[],part:n=>g.querySelector('[data-part="'+n+'"]'),
+   hl(names,dim){g.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('hl',names.includes(p.dataset.part)));svg.classList.toggle('dimmed',!!dim&&names.length>0)},
+   setGap(gap){if(kind==='eye'){const t=g.querySelector('.irT'),b=g.querySelector('.irB'),p=g.querySelector('.pupR');t.setAttribute('height',200-gap/2-128);b.setAttribute('y',200+gap/2);b.setAttribute('height',72-gap/2);p.setAttribute('y',200-gap/2);p.setAttribute('height',gap)}
+     else{const t=g.querySelector('.blT'),b=g.querySelector('.blB');t.setAttribute('height',62-gap/2);b.setAttribute('y',200+gap/2);b.setAttribute('height',62-gap/2)}api.gap=gap},
+   setLens(rx){g.querySelector('.lensE').setAttribute('rx',rx)},
+   shiftLens(dx){g.querySelector('.lensunit').style.transform='translate('+dx+'px,0px)'}};
+  g.addEventListener('click',e=>{const p=e.target.closest('[data-part]');if(p)api.taps.forEach(f=>f(p.dataset.part,e))});
+  return api}
+/* labels with leader lines: [part, ax, ay, tx, ty, anchor] */
+const LBL={cam:[['cap',17,110,-20,60,'middle'],['focus',111,106,111,40,'middle'],['optics',66,220,30,400,'middle','lens glass'],['aperture',152,240,160,400,'middle'],['mirror',290,230,280,400,'middle'],['prism',300,70,250,-2,'middle'],['shutter',380,250,390,400,'middle'],['sensor',395,150,470,120,'start'],['cable',510,370,520,400,'middle','cable to processor'],['body',230,316,150,430,'middle']],
+ eye:[['eyelid',178,70,90,30,'middle'],['cornea',160,190,100,150,'end'],['aqueous',196,236,100,262,'end'],['pupil',214,200,100,206,'end'],['iris',217,140,170,0,'middle'],['lens',250,236,330,262,'start'],['ciliary',236,290,250,400,'middle'],['vitreous',360,170,360,166,'middle'],['retina',448,128,500,70,'start'],['nerve',570,210,600,280,'middle']]};
+function addLabels(api,only){const L=el('g',{class:'lab'},api.svg);LBL[api.kind].forEach(([p,ax,ay,tx,ty,an,txt])=>{if(only&&!only.includes(p))return;if(Math.hypot(tx-ax,ty-ay)>14)el('line',{x1:ax,y1:ay,x2:tx,y2:ty+(ty<ay?6:-16)},L);const t=el('text',{x:tx,y:ty,'text-anchor':an,'paint-order':'stroke',stroke:'#FFF7EA','stroke-width':5},L);t.textContent=txt||pname(api.kind,p).toLowerCase()});return L}
+/* tap-on-the-asset questions */
+function askTap(api,qid){const q=Q[qid],box=$('#fi_'+qid);if(!box)return;
+  const paint=(msg,ok)=>{box.className='findit'+(ok?' ok':'');box.innerHTML='<span class="tg">'+(ok?'Found':'Find it')+'</span><span>'+q.q+'</span><span class="fm">'+(msg||'tap it on the drawing')+'</span>'};
+  paint(S.q[qid]?q.x:'',!!S.q[qid]);
+  api.taps.push(p=>{if(S.q[qid])return;const ok=check(qid,p);if(ok){S.q[qid]=1;save();paint(q.x,true)}else paint('That is the '+pname(api.kind,p).toLowerCase()+'. Try another part.',false)})}
+/* photo beside drawing */
+function photoPair(id,kind,img,alt,title,credit,spots,vb){const box=$('#'+id);
+  box.innerHTML='<div class="photo" style="transform:rotate(-1deg)"><div class="pspot"><img src="'+img+'" alt="'+alt+'"></div><h4>'+title+'</h4><p class="credit">'+credit+'</p></div><div><svg viewBox="'+vb+'" class="asset" style="width:100%;background:#FDF0DA;border-radius:14px;border:2px dashed rgba(43,35,70,.3)"></svg><h3 class="pn" style="margin-top:10px">Tap a dot on the photo</h3><p class="pt" style="margin:4px 0 0">Each dot lights up the same part on the drawing.</p></div>';
+  const api=mountAsset(box.querySelector('svg'),kind),ps=box.querySelector('.pspot');
+  const show=(p,b)=>{api.hl([p],true);box.querySelector('.pn').textContent=pname(kind,p);box.querySelector('.pt').textContent=(kind==='cam'?CAMP:EYEP)[p][1];ps.querySelectorAll('.spot').forEach(s=>s.classList.toggle('on',s===b||(!b&&s.dataset.p===p)))};
+  spots.forEach(([p,x,y],i)=>{const b=document.createElement('button');b.className='spot';b.dataset.p=p;b.style.left=x+'%';b.style.top=y+'%';b.textContent=i+1;b.setAttribute('aria-label',pname(kind,p));b.onclick=()=>show(p,b);ps.appendChild(b)});
+  api.taps.push(p=>show(p));return api}
+
 
 /* questions */
 const AR=['Both A and R are true, and R is the correct explanation of A.','Both A and R are true, but R is not the correct explanation of A.','A is true, but R is false.','A is false, but R is true.'];
@@ -566,6 +757,14 @@ const Q={
  s6:{t:'short',src:'NCERT',q:'Why does the Sun look reddish at sunrise and sunset?',k:[['long','thick','more air','distance','farther','further'],['scatter']],m:'Near the horizon sunlight travels a long distance through air. Most blue is scattered away, so mainly red, which scatters least, reaches our eyes.',sample:'Light travels a longer distance through air and the blue gets scattered away'},
  t_myopia:{t:'num',src:'Now you try',q:'A short-sighted girl sees clearly only up to 2 m. What is the power of her corrective lens? (dioptres, with sign)',a:-0.5,tol:0.01,u:'D',x:'f = −2 m (concave). P = 1/f = −0.5 D.'},
  t_drop:{t:'mcq',src:'Now you try',q:'Looking at a rainbow, red light reaches your eye from drops that are:',o:['lower in the sky than the drops sending violet','higher in the sky than the drops sending violet','the same drops as violet','behind you'],a:1,x:'Red leaves each drop at a steeper angle, so it reaches you from higher drops: red is on top.'},
+ k1:{t:'tap',src:'Find it',q:'Tap the camera part that controls how much light gets in.',a:'aperture',x:'Yes: the aperture blades make the hole bigger or smaller.'},
+ k2:{t:'tap',src:'Find it',q:'Tap the eye part that does the job of the camera sensor.',a:'retina',x:'Yes: the retina is the screen where the picture forms.'},
+ k3:{t:'mcq',src:'Quick check',q:'Which camera part catches the light and makes the picture?',o:['Mirror','Shutter','Image sensor','Lens cap'],a:2,x:'The image sensor. The mirror and shutter only steer or time the light.'},
+ k4:{t:'mcq',src:'Quick check',q:'A camera and your eye both switch from a far hill to a near flower. What is different?',o:['The camera moves its lens; the eye changes the shape of its lens','The eye moves its lens; the camera changes the shape of its lens','Both move their lens forward','Neither has to do anything'],a:0,x:'The camera slides its glass. The eye lens stays put and the ciliary muscles make it fatter: accommodation.'},
+ k5:{t:'tap',src:'Find it',q:'Tap the part that controls how much light enters the eye.',a:'iris',x:'Yes: the iris, a ring of muscle around the pupil.'},
+ k6:{t:'tap',src:'Find it',q:'On the eye, tap the hole that the light passes through.',a:'pupil',x:'Yes: the pupil. Watch it change as you switch places.'},
+ k7:{t:'tap',src:'Find it',q:'Tap the muscles that make the eye lens fatter.',a:'ciliary',x:'Yes: the ciliary muscles squeeze the lens for near things.'},
+ k8:{t:'tap',src:'Find it',q:'Tap the screen where the rays should meet.',a:'retina',x:'Yes: the retina. A sharp picture needs the rays to meet right on it.'},
  c_eye:{t:'mcq',src:'Scene challenge',q:'Riddle: I am a curtain with a hole in the middle. In the dark I pull back; in sunshine I close in. Who am I?',o:['The retina','The iris','The cornea','The optic nerve'],a:1,x:'The iris, with the pupil as its hole.'},
  c_focus:{t:'mcq',src:'Scene challenge',q:'Odd one out: which job does NOT need the ciliary muscles to work hard?',o:['Threading a needle','Reading a text message','Watching the Moon','Looking at an ant on your hand'],a:2,x:'The Moon is far away: the muscles relax and the lens is thin.'},
  c_opt:{t:'mcq',src:'Scene challenge',q:'Detective time: Dadaji\'s spectacles say +2.0 D. What can he not see clearly without them?',o:['Far-away buses','Near things like a newspaper','Colours','Anything at all'],a:1,x:'Positive power means a convex lens, the fix for poor near vision (hypermetropia or presbyopia).'},
@@ -576,6 +775,7 @@ const Q={
 };
 const CH={eye:'c_eye',focus:'c_focus',optician:'c_opt',prism:'c_prism',rainbow:'c_rain',stars:'c_star',sky:'c_sky'};
 function check(id,val){const q=Q[id];
+  if(q.t==='tap')return val===q.a;
   if(q.t==='mcq'||q.t==='ar')return +val===q.a;
   if(q.t==='num'){const v=parseFloat(String(val).replace('−','-').replace(/[^0-9.+\-]/g,''));return isFinite(v)&&Math.abs(v-q.a)<=q.tol}
   if(q.t==='short'){const s=String(val).toLowerCase();if(s.trim().split(/\s+/).length<4)return false;return q.k.every(g=>g.some(w=>s.includes(w)))}}
@@ -607,19 +807,20 @@ const TUT={
   'In myopia (short-sight) the eyeball is a little too long, or the lens bends light too strongly. The rays meet <b>in front of</b> the retina and spread out again before landing. Far things look blurry.',
   'Put a <b>concave lens</b> in front of the eye. It is thinner in the middle, so it spreads the rays out a little before they reach the eye.',
   'The rays now meet a little later: <b>exactly on the retina</b>. The far object is sharp again.',
-  'How strongly a lens bends light is its power: <b>P = 1/f</b>, f in metres. Concave lenses have negative power. For myopia, f is minus the far point of the eye.'],tr:'t_myopia'},
+  'How strongly a lens bends light is its power: <b>P = 1/f</b>, f in metres. Concave lenses have negative power. For myopia, f is minus the far point of the eye.'],tr:'t_myopia',onStep:n=>{tutEyeG.style.transform=n>=1?'translate('+(330*(1-1.08)).toFixed(1)+'px,0px) scale(1.08,1)':''}},
  drop:{steps:['A beam of white sunlight reaches a round raindrop.',
   'Entering the drop, the light bends (refraction) and the colours start to separate (dispersion). Violet bends most, red least.',
   'At the back of the drop, the light bounces back inside it (internal reflection).',
   'Leaving the front of the drop, the light bends once more and the colours spread further, heading down towards the ground.',
   'Each drop sends one colour to your eye depending on its height. Millions of drops together paint the whole bow, always opposite the Sun.'],tr:'t_drop'}};
 const tutApi={};
+const tutEyeG=$('#tutEye .eyeHere');tutEyeG.classList.add('mv');mountAsset($('#tutEye'),'eye',tutEyeG);
 $$('.tut').forEach(box=>{const id=box.dataset.tut,T=TUT[id];let cur=0;const dots=box.querySelector('.dots');T.steps.forEach(()=>dots.appendChild(document.createElement('i')));const tryBox=box.querySelector('.tryit');
   function render(){box.querySelectorAll('svg [data-s]').forEach(g=>{const s=+g.dataset.s,u=g.dataset.until;g.style.display=(s<=cur&&(u===undefined||cur<=+u))?'':'none'});
     box.querySelector('.stepn').textContent='Step '+(cur+1)+' of '+T.steps.length;box.querySelector('.stxt').innerHTML=T.steps[cur];
     dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<=cur));box.querySelector('.tb').disabled=cur===0;
     const last=cur===T.steps.length-1;box.querySelector('.tn').style.display=last?'none':'';
-    tryBox.innerHTML='';if(last){tryBox.innerHTML='<p class="cap" style="margin-top:10px">Now you try</p>';tryBox.appendChild(qHTML(T.tr))}}
+    if(T.onStep)T.onStep(cur);tryBox.innerHTML='';if(last){tryBox.innerHTML='<p class="cap" style="margin-top:10px">Now you try</p>';tryBox.appendChild(qHTML(T.tr))}}
   box.querySelector('.tb').onclick=()=>{if(cur>0){cur--;render()}};box.querySelector('.tn').onclick=()=>{if(cur<T.steps.length-1){cur++;render()}};
   tutApi[id]={go:n=>{cur=n;render()},n:T.steps.length,box};render()});
 
@@ -631,37 +832,100 @@ scenes.forEach((s,i)=>{if(!i)return;const nav=document.createElement('div');nav.
   nav.innerHTML='<button class="btn ghost">Back: '+(prev.id==='cover'?'Start page':prev.dataset.name)+'</button>'+(next?'<button class="btn">Next scene: '+next.dataset.name+'</button>':'');
   nav.children[0].onclick=()=>go(prev.id);if(next)nav.children[1].onclick=()=>go(next.id);s.appendChild(nav);
   const b=document.createElement('button');b.innerHTML='<span>'+i+'</span>'+s.dataset.name;b.onclick=()=>go(s.id);$('#toc').appendChild(b)});
-$('#startBtn').onclick=()=>go(S.scene||'eye');if(S.scene)$('#startBtn').textContent='Continue reading';
+$('#startBtn').onclick=()=>go(S.scene||'camera');if(S.scene)$('#startBtn').textContent='Continue reading';
 
-/* 1 eye */
-const PARTS=[['Cornea',226,300,'The clear, curved front window of the eye. Most of the bending of light happens here, as light first enters.'],
- ['Iris',285,212,'The coloured ring (brown, black, blue, green) behind the cornea. It is a muscle that controls the size of the pupil.'],
- ['Pupil',266,258,'The dark opening in the middle of the iris. It lets light in: smaller in bright light, bigger in the dark.'],
- ['Eye lens',318,258,'A clear, soft, jelly-like lens. It fine-tunes the focus so the image lands sharp on the retina.'],
- ['Ciliary muscles',318,384,'Muscles holding the lens. By tightening or relaxing they make it thicker or thinner, changing its focal length.'],
- ['Retina',612,140,'The screen at the back of the eye, packed with light-sensitive cells that turn light into electrical signals.'],
- ['Optic nerve',700,260,'A cable of nerves carrying the signals from the retina to the brain, where you finally see the picture.']];
-const hots=$('#hots');
-function cnt(){$('#partCount').textContent=Object.keys(S.parts).length+' of 7'}
-function showPart(i){S.parts[i]=1;save();const g=hots.children[i];g.classList.add('seen');g.querySelector('.badge').classList.remove('pulse');$('#partName').textContent=(i+1)+'. '+PARTS[i][0];$('#partText').textContent=PARTS[i][3];cnt()}
-PARTS.forEach((p,i)=>{const g=el('g',{class:'hot'+(S.parts[i]?' seen':''),transform:'translate('+p[1]+' '+p[2]+')',tabindex:0,role:'button','aria-label':p[0]},hots);
-  el('circle',{r:26,fill:'transparent'},g);el('circle',{r:15,class:'badge'+(i===0&&!S.parts[0]?' pulse':'')},g);const t=el('text',{'text-anchor':'middle',y:5},g);t.textContent=i+1;
+/* 1 camera apart */
+const camA=mountAsset($('#camApart'),'cam');
+(function(){const T=el('g',{},$('#camApart'));T.innerHTML='<rect x="8" y="420" width="584" height="172" rx="16" fill="#EADBC2" stroke="#2B2346" stroke-width="2.5" stroke-dasharray="8 6"/><text x="22" y="446" font-family="Caveat" font-size="24" fill="#5A4F73">parts tray</text>';$('#camApart').insertBefore(T,camA.g)})();
+const trayLab=el('g',{},$('#camApart'));
+const ORDER=['cap','focus','optics','aperture','mirror','prism','shutter','sensor','cable'];
+const SLOT=[[90,486],[200,486],[310,486],[420,486],[530,486],[145,556],[255,556],[365,556],[475,556]];
+S.cam=S.cam||{};
+const CAMBOX={cap:[8,104,18,192],focus:[88,106,46,188],optics:[42,142,162,116],aperture:[146,138,12,124],mirror:[248,188,89,89],prism:[246,48,188,65],shutter:[376,140,9,120],sensor:[389,136,20,128],cable:[409,236,139,134]};
+function liftPart(p,on){const g=camA.part(p),i=ORDER.indexOf(p);if(i<0)return;
+  if(on){const B=CAMBOX[p],b={x:B[0],y:B[1],width:B[2],height:B[3]},s=Math.min(1,100/b.width,66/b.height),cx=b.x+b.width/2,cy=b.y+b.height/2;g.style.transform='translate('+(SLOT[i][0]-s*cx)+'px,'+(SLOT[i][1]-8-s*cy)+'px) scale('+s+')';S.cam[p]=1}
+  else{g.style.transform='';delete S.cam[p]}
+  trayLab.innerHTML='';Object.keys(S.cam).forEach(k=>{const j=ORDER.indexOf(k);const t=el('text',{x:SLOT[j][0],y:SLOT[j][1]+32,'text-anchor':'middle','font-family':'Caveat','font-size':19,fill:'#2B2346'},trayLab);t.textContent=CAMP[k][0].split(' (')[0].split(',')[0]});
+  $('#camCount').textContent=Object.keys(S.cam).length+' of 9';save()}
+function camInfo(p){$('#camName').textContent=CAMP[p][0];$('#camText').textContent=CAMP[p][1];camA.hl([p])}
+camA.taps.push(p=>{if(p==='body'){camInfo('body');return}liftPart(p,!S.cam[p]);camInfo(p)});
+$('#camNext').onclick=()=>{const p=ORDER.find(k=>!S.cam[k]);if(!p){$('#camName').textContent='All nine parts are out';$('#camText').textContent='Only the empty body is left: a dark box. Next, meet the eye that has all these parts, alive.';return}liftPart(p,true);camInfo(p)};
+$('#camBack').onclick=()=>{ORDER.forEach(p=>liftPart(p,false));camA.hl([]);$('#camName').textContent='Back together';$('#camText').textContent='Every part is back in place. Take it apart again whenever you like.'};
+Object.keys(S.cam).forEach(p=>liftPart(p,true));$('#camCount').textContent=Object.keys(S.cam).length+' of 9';
+askTap(camA,'k1');
+
+/* camera meets eye */
+const mS=$('#meetSvg');
+const mCamG=el('g',{transform:'translate(10 15)'},mS),mEyeG=el('g',{transform:'translate(640 15)'},mS);
+const mCam=mountAsset(mS,'cam',mCamG),mEye=mountAsset(mS,'eye',mEyeG);
+[['camera',280],['eye',960]].forEach(([t,x])=>{const e=el('text',{x,y:30,'text-anchor':'middle','font-family':'Fraunces,serif','font-size':30,'font-weight':700,fill:'#2B2346'},mS);e.textContent='the '+t});
+const PAIRS=[['cap','eyelid',['eyelid'],'Lens cap and shutter, meet the eyelid.','The lens cap and the shutter keep light out until it is time. Your eyelid does both jobs: it shuts to protect the eye, and every blink wipes it clean.'],
+ ['optics','lens',['lens','cornea'],'Lens glass, meet the cornea and the eye lens.','The camera bends light with pieces of glass. Your eye bends it twice: first at the clear cornea at the front, then at the soft eye lens behind it.'],
+ ['aperture','iris',['iris','pupil'],'Aperture, meet the iris and the pupil.','The aperture blades make the hole bigger or smaller. Your iris is a ring of muscle that does the same: the hole in the middle is the pupil.'],
+ ['focus','ciliary',['ciliary','lens'],'Focusing ring, meet the ciliary muscles.','The camera focuses with a ring you turn. Your eye focuses with the ciliary muscles around the lens. They do it in a very different way: keep reading.'],
+ ['sensor','retina',['retina'],'Sensor, meet the retina.','The sensor catches the light and makes the picture. In your eye that screen is the retina, packed with light-sensitive cells. The picture on it is upside down!'],
+ ['cable','nerve',['nerve'],'Cable, meet the optic nerve.','The cable carries the picture as electrical signals to the processor and card. Your optic nerve carries signals from the retina to the brain, your processor and memory in one.']];
+let meetK=0;const mdots=$('#meetDots');for(let i=0;i<=PAIRS.length;i++)mdots.appendChild(document.createElement('i'));
+function centre(g){const b=g.getBBox();return [b.x+b.width/2,b.y+b.height/2]}
+function flyPair(i){const [cp,ep]=PAIRS[i];const src=mCam.part(cp),c=src.cloneNode(true);c.classList.add('mv');c.style.transition='none';c.removeAttribute('style');mCam.g.appendChild(c);
+  const [cx,cy]=centre(src),[ex,ey]=centre(mEye.part(ep));c.style.transform='translate('+cx+'px,'+cy+'px) scale(1) translate('+(-cx)+'px,'+(-cy)+'px)';c.getBoundingClientRect();
+  c.style.transition='transform .9s cubic-bezier(.5,0,.2,1),opacity .5s .9s';c.style.transform='translate('+(630+ex)+'px,'+ey+'px) scale(.55) translate('+(-cx)+'px,'+(-cy)+'px)';c.style.opacity='0';setTimeout(()=>c.remove(),1600)}
+function renderMeet(anim){mdots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<meetK));$('#meetBack').disabled=meetK===0;
+  $('#breakBox').style.display=meetK>PAIRS.length?'':'none';$('#meetNext').style.display=meetK>PAIRS.length?'none':'';
+  $('#meetNext').textContent=meetK===0?'Send the first part across':meetK<PAIRS.length?'Send the next part across':'See where the match breaks';
+  if(meetK===0){mCam.hl([]);mEye.hl([]);$('#meetStep').textContent='The story starts';$('#meetText').textContent='Your eye was building cameras long before people did. Press the button and watch each camera part slide across to the eye part that does the same job.';return}
+  if(meetK>PAIRS.length){mCam.hl(['focus','optics'],true);mEye.hl(['ciliary','lens'],true);$('#meetStep').textContent='Where the match breaks';$('#meetText').innerHTML='Both must focus on near and far things. The camera <b>moves its glass</b> forward and back. Your eye lens cannot move, so the ciliary muscles <b>change its shape</b>: fatter for near, thinner for far. Try both buttons.';return}
+  const P=PAIRS[meetK-1];mCam.hl([P[0]],true);mEye.hl(P[2],true);$('#meetStep').textContent='Pair '+meetK+' of '+PAIRS.length+': '+P[3];$('#meetText').textContent=P[4];if(anim)flyPair(meetK-1)}
+$('#meetNext').onclick=()=>{meetK++;renderMeet(true)};$('#meetBack').onclick=()=>{if(meetK>0){meetK--;renderMeet(false)}};
+let brC=false,brE=false;
+$('#brCam').onclick=()=>{brC=!brC;mCam.shiftLens(brC?-26:0);$('#brCam').classList.toggle('on',brC);$('#brOut').innerHTML='<div class="bubble">'+(brC?'The whole lens slides <b>forward</b>, away from the sensor. Same glass, same shape, new position.':'The lens slides back for far things.')+'</div>'};
+$('#brEye').onclick=()=>{brE=!brE;mEye.setLens(brE?30:20);$('#brEye').classList.toggle('on',brE);$('#brOut').innerHTML='<div class="bubble">'+(brE?'The eye lens stays where it is but gets <b>fatter</b>: the ciliary muscles squeeze it. This is called accommodation, and it is the next big idea.':'The muscles relax and the lens goes thin again for far things.')+'</div>'};
+renderMeet(false);askTap(mEye,'k2');
+
+/* photos beside drawings */
+photoPair('pp_cam','cam','img/dslr.jpg','A real camera sawn in half','A camera sawn in half','Photo: "Nikon SLR Camera cutaway", Martin Vorel, Wikimedia Commons, CC BY-SA 4.0. This is a film SLR, the parent of the DSLR: same lens, aperture, mirror and prism, with film where the sensor sits today.',[['optics',51,57],['focus',39,35],['mirror',82,55],['prism',74,19],['sensor',94,60]],'-10 20 570 370');
+photoPair('pp_eye','eye','img/eye.jpg','Close-up of a human eye','The same parts, from the front','Photo: "Eye closeup greebrown", Wikimedia Commons, CC BY-SA 3.0. From the front you see the eyelids, the clear cornea (the shiny spot), the iris and the pupil. The rest hides inside.',[['eyelid',50,8],['cornea',49,25],['iris',68,60],['pupil',47,52],['eyelid',62,92]],'120 30 480 340');
+
+/* 2 eye */
+const eyeA=mountAsset($('#eyeSvg'),'eye');
+const PARTS=[['eyelid',175,92],['cornea',165,200],['aqueous',199,236],['iris',217,152],['pupil',217,200],['lens',248,232],['ciliary',232,108],['vitreous',350,200],['retina',452,140],['nerve',540,200]];
+const hots=el('g',{},$('#eyeSvg'));
+function cnt(){$('#partCount').textContent=Object.keys(S.parts).length+' of 10'}
+function showPart(i){S.parts[i]=1;save();const g=hots.children[i];g.classList.add('seen');g.querySelector('.badge').classList.remove('pulse');const P=EYEP[PARTS[i][0]];$('#partName').textContent=(i+1)+'. '+P[0];$('#partText').textContent=P[1];$('#partCam').innerHTML='<b>Camera partner:</b> '+P[2];eyeA.hl([PARTS[i][0]],true);cnt()}
+PARTS.forEach((p,i)=>{const g=el('g',{class:'hot'+(S.parts[i]?' seen':''),transform:'translate('+p[1]+' '+p[2]+')',tabindex:0,role:'button','aria-label':EYEP[p[0]][0]},hots);
+  el('circle',{r:18,fill:'transparent'},g);el('circle',{r:12,class:'badge'+(i===0&&!S.parts[0]?' pulse':'')},g);const t=el('text',{'text-anchor':'middle',y:5,style:'font-size:13px'},g);t.textContent=i+1;
   g.addEventListener('click',()=>showPart(i));g.addEventListener('keydown',e=>{if(e.key==='Enter')showPart(i)})});cnt();
+eyeA.taps.push(p=>{const i=PARTS.findIndex(x=>x[0]===p);if(i>=0)showPart(i)});
+askTap(eyeA,'k5');
+
+/* bright and dim: eye and camera together */
+const eyeL=mountAsset($('#eyeLight'),'eye'),camL=mountAsset($('#camLight'),'cam');
+const LIGHT={bright:[16,20,'#FFF1B8','Sunny beach','The iris squeezes the pupil down to a tiny hole, and the camera closes its aperture blades the same way. Too much light would dazzle the retina and burn out the photo.'],
+ mid:[40,50,'','Classroom light','The pupil is medium-sized, and so is the camera\'s aperture hole.'],
+ dim:[66,110,'#4B3F72','Dark cinema','The iris pulls back and the pupil opens wide; the camera opens its blades wide too. Both are grabbing every bit of light they can.']};
+function setLight(v){const L=LIGHT[v];eyeL.setGap(L[0]);camL.setGap(L[1]);eyeL.hl(['iris','pupil']);camL.hl(['aperture']);$('#lightStage').style.background=L[2];$('#lightTitle').textContent=L[3];$('#lightText').textContent=L[4];$$('#lightChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v));$$('#lightStage .vlab').forEach(x=>x.style.color=v==='dim'?'#FFE3B0':'')}
+$$('#lightChips .chip').forEach(c=>c.onclick=()=>setLight(c.dataset.v));setLight('mid');
+askTap(eyeL,'k6');
 
 /* predict helper */
 function predict(sel,out,right,good,bad,after){$$(sel+' .chip').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===right;$$(sel+' .chip').forEach(x=>x.classList.remove('good','bad'));b.classList.add(ok?'good':'bad');$(out).innerHTML='<div class="bubble">'+(ok?good:bad)+'</div>';if(after)after(ok)})}
 
-/* 2 focus */
+/* 3 focus, on the same eye */
 predict('#p1chips','#p1out','thick','<b>Spot on.</b> For a near object the ciliary muscles contract, the lens gets fatter and its focal length shorter. Try the buttons below to watch it.','<b>Have a look below.</b> For a near object the lens must bend light more, so it becomes <b>thicker</b>. Press "Book at 25 cm" to watch.');
-const FOC={far:{bx:0,rx:14,fx:655,t:'Far away',x:'Parallel rays from the distant mountain need only a little bending. The ciliary muscles relax and the lens is thin, with a long focal length. The focus lands on the retina.',cm:'relaxed'},
- '50':{bx:200,rx:22,fx:655,t:'Book at 50 cm',x:'Rays from the book spread out, so the lens must bend them more. The ciliary muscles tighten a little and the lens thickens. Still sharp.',cm:'contracting'},
- '25':{bx:290,rx:30,fx:655,t:'Book at 25 cm: the near point',x:'The lens is now as thick as it can get. The book sits at the near point, 25 cm: the closest a young healthy eye can see clearly.',cm:'fully contracted'},
- '10':{bx:350,rx:30,fx:705,t:'Book at 10 cm: too close!',x:'The lens cannot get any thicker, so the rays would meet behind the retina. The words go blurry. Try it: move your hand slowly towards your nose.',cm:'cannot squeeze more'}};
-function setFocus(d){const f=FOC[d];$('#lensF').setAttribute('rx',f.rx);$('#focTitle').textContent=f.t;$('#focText').textContent=f.x;$('#cmLab').textContent='ciliary muscles: '+f.cm;
-  $('#mount').style.display=f.bx?'none':'';$('#book').style.display=f.bx?'':'none';if(f.bx)$('#book').setAttribute('transform','translate('+(f.bx-30)+' 200)');
-  const r=$('#raysF');r.innerHTML='';[160,200,240].forEach(y=>{const sx=f.bx||20,sy=f.bx?200:y;let ex=f.fx,ey=200;if(f.fx>660){const k=(690-410)/(f.fx-410);ex=690;ey=y+(200-y)*k}el('path',{d:'M'+sx+' '+sy+' L410 '+y+' L'+ex+' '+ey.toFixed(1)},r)});
-  $('#focusDot').setAttribute('fill',f.fx>660?'#E2553D':'#5E9E4B');$$('#lookChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.d===d))}
+const focA=mountAsset($('#focSvg'),'eye'),camF=mountAsset($('#camFocus'),'cam');
+const fo=el('g',{},$('#focSvg'));fo.innerHTML='<g id="mount" filter="url(#rough)"><path d="M-292 300 L-232 160 L-192 230 L-152 120 L-92 300Z" fill="#7B4B94" stroke="#2B2346" stroke-width="3"/><path d="M-167 155 L-152 120 L-136 158 Q-152 150 -167 155Z" fill="#fff"/></g><g id="book" style="display:none" filter="url(#rough)"><rect x="-26" y="-46" width="52" height="70" rx="4" fill="#E2553D" stroke="#2B2346" stroke-width="3"/><path d="M-18 -30 h36 M-18 -18 h36 M-18 -6 h28" stroke="#fff" stroke-width="3"/></g><g id="raysF" fill="none" stroke="#F2A93B" stroke-width="3.5"></g><circle id="focusDot" r="8" fill="#5E9E4B" stroke="#2B2346" stroke-width="3" cx="466" cy="200"/><text x="440" y="392" font-family="Caveat" font-size="26" fill="#2B2346">retina</text><text id="cmLab" x="240" y="30" text-anchor="middle" font-family="Caveat" font-size="26" fill="#2B2346">ciliary muscles: relaxed</text>';
+const FOC={far:{bx:0,rx:14,fx:466,cam:0,t:'Far away',x:'Parallel rays from the distant mountain need only a little bending. The ciliary muscles relax and the lens is thin, with a long focal length. The focus lands on the retina.',cm:'relaxed'},
+ '50':{bx:-230,rx:22,fx:466,cam:-10,t:'Book at 50 cm',x:'Rays from the book spread out, so the lens must bend them more. The ciliary muscles tighten a little and the lens thickens. Still sharp.',cm:'contracting'},
+ '25':{bx:-120,rx:30,fx:466,cam:-20,t:'Book at 25 cm: the near point',x:'The lens is now as thick as it can get. The book sits at the near point, 25 cm: the closest a young healthy eye can see clearly.',cm:'fully contracted'},
+ '10':{bx:-30,rx:30,fx:540,cam:-26,t:'Book at 10 cm: too close!',x:'The lens cannot get any thicker, so the rays would meet behind the retina. The words go blurry. Try it: move your hand slowly towards your nose.',cm:'cannot squeeze more'}};
+function setFocus(d){const f=FOC[d];focA.setLens(f.rx);focA.hl(f.rx>14?['ciliary','lens']:['lens']);$('#focTitle').textContent=f.t;$('#focText').textContent=f.x;$('#cmLab').textContent='ciliary muscles: '+f.cm;
+  $('#mount').style.display=f.bx?'none':'';$('#book').style.display=f.bx?'':'none';if(f.bx)$('#book').setAttribute('transform','translate('+f.bx+' 200)');
+  const r=$('#raysF');r.innerHTML='';[165,200,235].forEach(y=>{const sx=f.bx||-80,sy=f.bx?200:y;let ex=f.fx,ey=200;if(f.fx>466){ex=466;ey=y+(200-y)*(466-246)/(f.fx-246)}el('path',{d:'M'+sx+' '+sy+' L246 '+y+' L'+ex+' '+ey.toFixed(1)},r)});
+  $('#focusDot').setAttribute('fill',f.fx>466?'#E2553D':'#5E9E4B');camF.shiftLens(f.cam);camF.hl(['optics','focus']);
+  $('#camFocText').textContent=f.cam?'The camera slides its glass '+(d==='10'?'as far forward as it can go.':'forward. Same shape, new place.'):'Lens pulled back, glass unchanged.';
+  $$('#lookChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.d===d))}
 $$('#lookChips .chip').forEach(c=>c.onclick=()=>setFocus(c.dataset.d));setFocus('far');
+askTap(focA,'k7');
 
 /* 3 optician */
 const face=(hair,skin)=>'<svg viewBox="0 0 84 84"><g stroke="#2B2346" stroke-width="2.5"><circle cx="42" cy="46" r="26" fill="'+skin+'"/>'+hair+'<circle cx="33" cy="46" r="3" fill="#2B2346"/><circle cx="51" cy="46" r="3" fill="#2B2346"/><path d="M36 60 q6 4 12 0" fill="none"/><g class="specs" style="display:none"><circle cx="33" cy="46" r="9" fill="rgba(191,227,247,.5)"/><circle cx="51" cy="46" r="9" fill="rgba(191,227,247,.5)"/></g></g></svg>';
@@ -669,21 +933,37 @@ const PAT=[{n:'Riya, 14',h:'<path d="M16 44 Q14 14 42 16 Q70 14 68 44 Q60 26 42 
  {n:'Kabir, 15',h:'<path d="M18 40 Q20 16 42 18 Q64 16 66 40 Q56 30 42 30 Q28 30 18 40Z" fill="#6B3E26"/>',sk:'#E0A97E',p:'Sees the far chart clearly, but the reading card swims in front of his eyes.',far:0,near:5,lens:'convex',name:'Hypermetropia (long-sight)',why:'He sees far things but not near ones. His near point is farther than 25 cm: the eyeball is a little short or the lens too weak, so near things would focus behind the retina.'},
  {n:'Nani, 63',h:'<path d="M14 46 Q12 12 42 14 Q72 12 70 46 Q64 24 42 24 Q20 24 14 46Z" fill="#E8E4EF"/><circle cx="42" cy="12" r="8" fill="#E8E4EF"/>',sk:'#B9805A',p:'Needs help for both far signboards and the small print of her book.',far:4,near:5,lens:'bifocal',name:'Presbyopia along with short-sight',why:'With age her ciliary muscles weakened and her lens stiffened, so near vision is poor; she is also short-sighted. She needs both kinds of lens in one frame.'}];
 const LENS=[['concave','Concave','<path d="M10 4 Q22 27 10 50 L34 50 Q22 27 34 4Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="2.5"/>'],['convex','Convex','<path d="M22 3 Q40 27 22 51 Q4 27 22 3Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="2.5"/>'],['bifocal','Bifocal','<rect x="6" y="4" width="32" height="46" rx="10" fill="#BFE3F7" stroke="#2B2346" stroke-width="2.5"/><path d="M6 30 H38" stroke="#2B2346" stroke-width="2"/><text x="22" y="22" font-size="14" text-anchor="middle" font-weight="800">−</text><text x="22" y="45" font-size="14" text-anchor="middle" font-weight="800">+</text>'],['plain','Plain glass','<rect x="6" y="4" width="32" height="46" rx="6" fill="#EEF6FA" stroke="#2B2346" stroke-width="2.5"/>']];
+
+/* optician: the same eye, with the patient's problem and the chosen lens */
+const optG=el('g',{class:'mv'},$('#optEye'));const optA=mountAsset($('#optEye'),'eye',optG);const optO=el('g',{},$('#optEye'));
+const LSHAPE={concave:'<path d="M42 140 Q58 200 42 260 L74 260 Q58 200 74 140Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="3"/>',convex:'<path d="M58 136 Q88 200 58 264 Q28 200 58 136Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="3"/>',
+ bifocal:'<path d="M40 136 Q54 168 40 200 L76 200 Q62 168 76 136Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="3"/><path d="M58 200 Q82 232 58 264 Q34 232 58 200Z" fill="#BFE3F7" stroke="#2B2346" stroke-width="3"/>',plain:'<rect x="48" y="140" width="20" height="120" rx="4" fill="#EEF6FA" stroke="#2B2346" stroke-width="3"/>'};
+function optDraw(i,l,ok){const p=PAT[i],sc=[1.08,.93,1][i],R=330+136*sc;optG.style.transform='translate('+(330*(1-sc)).toFixed(1)+'px,0px) scale('+sc+',1)';optO.innerHTML='';
+  const near=i>0,src=near?-130:null;let fx=near?560:415;if(ok)fx=R;else if(l&&l!=='plain')fx=near?640:380;
+  if(near)optO.innerHTML+='<g transform="translate(-130 200)" filter="url(#rough)"><rect x="-22" y="-40" width="44" height="60" rx="4" fill="#E2553D" stroke="#2B2346" stroke-width="3"/><path d="M-14 -26 h28 M-14 -16 h28 M-14 -6 h20" stroke="#fff" stroke-width="3"/></g>';
+  else optO.innerHTML+='<text x="-290" y="120" font-family="Caveat" font-size="24" fill="#2B2346">light from the far board</text>';
+  if(l)optO.innerHTML+=LSHAPE[l];
+  const ys=[165,200,235];let d='';ys.forEach(y=>{const sx=near?src:-290,sy=near?200:y;let mid='';if(l&&l!=='plain'){const yl=near?200+(y-200)*.55:y;mid=' L58 '+yl.toFixed(1)}
+    let tail;if(fx>R)tail=' L'+R.toFixed(1)+' '+(y+(200-y)*(R-246)/(fx-246)).toFixed(1);else{tail=' L'+fx.toFixed(1)+' 200';if(fx<R)tail+=' L'+R.toFixed(1)+' '+(200+(200-y)*(R-fx)/(fx-246)).toFixed(1)}
+    d+='M'+sx+' '+sy+mid+' L246 '+y+tail+' '});
+  optO.innerHTML+='<path d="'+d+'" fill="none" stroke="#F2A93B" stroke-width="3.5"/><circle cx="'+Math.min(fx,R).toFixed(1)+'" cy="200" r="8" fill="'+(Math.abs(fx-R)<1?'#5E9E4B':'#E2553D')+'" stroke="#2B2346" stroke-width="2.5"/>';
+  $('#optEyeT').textContent=p.n.split(',')[0]+(ok?': rays meet on the retina':': '+(fx<R?'rays meet in front of the retina':'rays would meet behind the retina'));
+  $('#optEyeX').textContent=ok?'The lens in front bends the light just enough before it enters, so the eye lens can finish the job on the retina.':(i===0?'Her eyeball is a little long, so light from the far board meets too early and spreads out again: a blurry spot.':i===1?'His eyeball is a little short, so light from the near book has not met yet when it reaches the retina.':'Her lens has stiffened with age, so light from the near book meets behind the retina.')}
 let curPat=-1;
 PAT.forEach((p,i)=>{const b=document.createElement('button');b.className='pat'+(S.pat[i]?' ok':'');b.innerHTML=face(p.h,p.sk)+'<b>'+p.n+'</b>'+p.p;b.onclick=()=>pickPat(i);$('#patients').appendChild(b)});
 LENS.forEach(l=>{const b=document.createElement('button');b.className='lens';b.dataset.l=l[0];b.innerHTML='<svg viewBox="0 0 44 54">'+l[2]+'</svg>'+l[1];b.onclick=()=>pickLens(l[0]);$('#lensTray').appendChild(b)});
 function blur(f,n){$('#farChart').style.filter='blur('+f+'px)';$('#nearCard').style.filter='blur('+n+'px)'}
 function pickPat(i){curPat=i;const p=PAT[i];$$('.pat').forEach((b,j)=>b.classList.toggle('on',j===i));$$('.lens').forEach(b=>b.classList.remove('on'));
-  $('#patTitle').textContent=p.n.split(',')[0]+': which lens?';$('#patText').textContent=p.p+' The chart and card now show the world through these eyes. Choose a lens from the tray.';$('#lensMsg').innerHTML='';blur(p.far,p.near)}
+  $('#patTitle').textContent=p.n.split(',')[0]+': which lens?';$('#patText').textContent=p.p+' The chart and card now show the world through these eyes. Choose a lens from the tray.';$('#lensMsg').innerHTML='';blur(p.far,p.near);optDraw(i,null,false)}
 function pickLens(l){if(curPat<0){$('#lensMsg').innerHTML='<div class="bubble">First pick a patient under the chart.</div>';return}
   const p=PAT[curPat];$$('.lens').forEach(b=>b.classList.toggle('on',b.dataset.l===l));let f=p.far,n=p.near,msg,ok=false;
   if(l===p.lens){f=0;n=0;ok=true;msg='<b>Sharp!</b> '+p.name+'. '+p.why+(l==='bifocal'?' A bifocal lens is concave in the upper part (for far) and convex in the lower part (for reading).':' A '+l+' lens of suitable power fixes it.')}
   else if(l==='plain')msg='Plain glass does not change the focus, so nothing changes. Try a lens that bends light.';
   else if(l==='bifocal'){f=0;n=0;msg='That works, but '+p.n.split(',')[0]+' only has trouble at one distance. A simple single lens is the right prescription. Which one?'}
   else{f=p.far?p.far+4:4;n=p.near?p.near+3:3;msg='Worse! That lens bends light the wrong way for this eye. Try the other kind.'}
-  blur(f,n);$('#lensMsg').innerHTML='<div class="bubble">'+msg+'</div>';if(ok){S.pat[curPat]=1;save();$$('.pat')[curPat].classList.add('ok')}
+  blur(f,n);optDraw(curPat,l,ok||(l==='bifocal'&&f===0));$('#lensMsg').innerHTML='<div class="bubble">'+msg+'</div>';if(ok){S.pat[curPat]=1;save();$$('.pat')[curPat].classList.add('ok')}
   $$('.pat')[curPat].querySelector('.specs').style.display=ok?'':'none';$('#patCount').textContent=Object.keys(S.pat).length+' of 3'}
-$('#patCount').textContent=Object.keys(S.pat).length+' of 3';blur(3,3);
+$('#patCount').textContent=Object.keys(S.pat).length+' of 3';blur(3,3);optDraw(0,null,false);$('#optEyeT').textContent='Pick a patient first';askTap(optA,'k8');
 
 /* 4 prism */
 const COL=['#E2453A','#F28C38','#F7D046','#4FB25A','#3E86C6','#4B4BA6','#8A4FB0'];
@@ -760,7 +1040,7 @@ predict('#fogChips','#fogOut','red','<b>Right.</b> Red light is scattered least 
 
 /* end */
 function renderEnd(){const ids=Object.keys(Q);const right=ids.filter(i=>S.q[i]).length;$('#scoreLine').textContent=right+' of '+ids.length+' questions answered correctly';
-  const items=[['Eye parts found',Object.keys(S.parts).length+' of 7'],['Patients helped',Object.keys(S.pat).length+' of 3'],['Spectrum made with the prism',S.done.prism?'done':'not yet'],['Rainbow built',S.done.rainbow?'done':'not yet'],['Stars explored',S.done.stars?'done':'not yet'],['Sunset painted',S.done.sky?'done':'not yet']];
+  const items=[['Camera parts on the tray',Object.keys(S.cam).length+' of 9'],['Eye parts found',Object.keys(S.parts).length+' of 10'],['Patients helped',Object.keys(S.pat).length+' of 3'],['Spectrum made with the prism',S.done.prism?'done':'not yet'],['Rainbow built',S.done.rainbow?'done':'not yet'],['Stars explored',S.done.stars?'done':'not yet'],['Sunset painted',S.done.sky?'done':'not yet']];
   $('#logList').innerHTML=items.map(r=>'<div style="display:flex;justify-content:space-between;border-bottom:2px dotted rgba(43,35,70,.25);padding:6px 0"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')}
 $('#resetBtn').onclick=()=>{localStorage.removeItem(KEY);location.hash='';location.reload()};
 
@@ -769,16 +1049,29 @@ window.__selfTest=function(){const out={pass:0,fail:0,details:[]};const ok=(c,m)
   Object.keys(Q).forEach(id=>{const q=Q[id];
     if(q.t==='mcq'||q.t==='ar'){ok(check(id,q.a),id+' right');[0,1,2,3].filter(i=>i!==q.a).forEach(i=>ok(!check(id,i),id+' wrong '+i))}
     if(q.t==='num'){ok(check(id,String(q.a)),id+' right');ok(!check(id,String(-q.a)),id+' sign');ok(!check(id,'abc'),id+' junk')}
-    if(q.t==='short'){ok(check(id,q.sample),id+' sample');ok(!check(id,'I do not know this'),id+' blank')}});
+    if(q.t==='short'){ok(check(id,q.sample),id+' sample');ok(!check(id,'I do not know this'),id+' blank')}
+    if(q.t==='tap'){ok(check(id,q.a),id+' right part');ok(!check(id,'body')&&!check(id,'cornea'),id+' wrong part');ok(!!$('#fi_'+id)&&$('#fi_'+id).innerHTML.length>0,id+' find-it bar shown')}
+    if(q.t!=='tap'&&!/^t_/.test(id))ok(!!document.querySelector('.q[data-id="'+id+'"]'),id+' placed on a page')});
+  const ORIG='e1 e2 e3 e4 f1 f2 f3 f4 d1 d2 d3 d4 d5 d6 p1 p2 p3 p4 p5 r1 r2 r3 r4 a1 a2 a3 a4 s1 s2 s3 s4 s5 s6 t_myopia t_drop c_eye c_focus c_opt c_prism c_rain c_star c_sky'.split(' ');
+  ok(ORIG.length===42&&ORIG.every(i=>Q[i]),'all 42 original checked items kept');
+  ok($$('.qcheck').length>=13,'quick checks sit inside the scenes');
+  const CP=['cap','focus','optics','aperture','mirror','prism','shutter','sensor','cable','body'],EP=['eyelid','cornea','aqueous','iris','pupil','lens','ciliary','vitreous','retina','nerve'];
+  [['#camApart',CP],['#camLight',CP],['#camFocus',CP],['#eyeSvg',EP],['#focSvg',EP],['#optEye',EP],['#tutEye',EP],['#eyeLight',EP]].forEach(([sel,L])=>L.forEach(p=>ok(!!document.querySelector(sel+' [data-part="'+p+'"]'),sel+' has '+p)));
+  ok($$('#meetSvg [data-part]').length===20,'camera and eye side by side');ok(PAIRS.length===6&&PAIRS.every(p=>mCam.part(p[0])&&mEye.part(p[1])),'six camera-eye pairs');
+  const keep=Object.assign({},S.cam);ORDER.forEach(p=>liftPart(p,true));ok($('#camCount').textContent==='9 of 9','camera fully taken apart');ok(camA.part('mirror').style.transform.includes('translate'),'part lifts onto tray');ORDER.forEach(p=>liftPart(p,!!keep[p]));
+  setFocus('25');ok(focA.part('lens').querySelector('ellipse').getAttribute('rx')==='30','lens thickens on the same eye');ok(camF.g.querySelector('.lensunit').style.transform.includes('-20'),'camera slides its lens');setFocus('10');ok($('#focusDot').getAttribute('fill')==='#E2553D','too close is blurry');setFocus('far');ok(focA.part('lens').querySelector('ellipse').getAttribute('rx')==='14','lens thin for far');
+  setLight('bright');const sm=+eyeL.g.querySelector('.pupR').getAttribute('height');setLight('dim');const bg=+eyeL.g.querySelector('.pupR').getAttribute('height');ok(sm<bg&&camL.gap>50,'pupil and aperture react together');setLight('mid');
+  ok($$('.pspot .spot').length>=10,'photo dots');
   Object.keys(tutApi).forEach(k=>{const t=tutApi[k];t.go(t.n-1);ok(!!t.box.querySelector('.tryit .q'),k+' final step has Now you try');ok(t.box.querySelector('.tn').style.display==='none',k+' Next hidden at end');const tq=Q[TUT[k].tr];ok(check(TUT[k].tr,tq.t==='num'?String(tq.a):tq.a),k+' try checker');t.go(0)});
   ok(document.querySelectorAll('.chal').length===7,'7 scene challenges');
   placePrism();ok($$('#fan path').length===7,'prism fan');
   const sv=[rbSun,rbFace];rbSun='low';rbFace='rain';drawRb();ok($('#rbArcs').style.opacity==='1','rainbow appears');rbFace='sun';drawRb();ok($('#rbArcs').style.opacity==='0','no rainbow facing sun');[rbSun,rbFace]=sv;drawRb();
-  pickPat(0);pickLens('concave');ok($('#farChart').style.filter==='blur(0px)','myopia fixed');
+  pickPat(0);pickLens('concave');ok($('#farChart').style.filter==='blur(0px)','myopia fixed');ok($('#optEye').innerHTML.includes('M42 140'),'concave lens placed in front of the same eye');pickPat(1);pickLens('convex');ok($('#optEyeT').textContent.includes('on the retina'),'hypermetropia fixed on the eye');
   return out};
 
 /* boot */
-if(DEMO){PARTS.forEach((_,i)=>showPart(i));showPart(3);setFocus('25');placePrism();rbSun='low';rbFace='rain';drawRb();starInfo(true);sunY=285;drawSky();pickPat(0);pickLens('concave');tutApi.myopia.go(2);tutApi.drop.go(3)}
+if(DEMO){['cap','focus','optics','aperture','mirror'].forEach(p=>liftPart(p,true));camInfo('mirror');meetK=3;renderMeet(false);PARTS.forEach((_,i)=>showPart(i));showPart(3);setLight('bright');setFocus('25');placePrism();rbSun='low';rbFace='rain';drawRb();starInfo(true);sunY=285;drawSky();pickPat(0);pickLens('concave');tutApi.myopia.go(2);tutApi.drop.go(3)}
+if(/assets/.test(location.search)){document.body.classList.add('sheet');[['#sheetCam','cam'],['#sheetEye','eye']].forEach(([s,k])=>{const a=mountAsset($(s),k);addLabels(a)})}
 const h=location.hash.slice(1);go(h&&document.getElementById(h)?h:'cover');
 })();
 </script>
